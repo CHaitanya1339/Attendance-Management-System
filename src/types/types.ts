@@ -1,14 +1,6 @@
 import { JwtPayload } from "jsonwebtoken";
 import mongoose from "mongoose";
 import WebSocket from "ws";
-import { Schema } from "zod";
-import {
-  createClassSchema,
-  createStudentSchema,
-  getAttendanceSchema,
-  loginSchema,
-  signupSchema,
-} from "./schemas.js";
 
 export enum Role {
   Teacher = "teacher",

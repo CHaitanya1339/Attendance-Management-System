@@ -3,21 +3,11 @@ import {
   generateSuccessResponse,
 } from "../types/GenerateResponse.js";
 import {
-  createClassSchema,
-  createStudentSchema,
-  errorResponseSchema,
-  successResponseSchema,
-} from "../types/schemas.js";
-import z from "zod";
-import {
-  classExists,
   ClassNotFoundError,
-  Class as ClassType,
   ForbiddenNotEnrolledError,
   ForbiddenOwnershipCheckError,
   ForbiddenRoleCheckError,
   ForbiddenStudentRoleCheckError,
-  InvalidSchemaError,
   Role,
   sameId,
   StudentNotFoundError,
@@ -25,7 +15,7 @@ import {
 } from "../types/types.js";
 import User from "../models/UserModel.js";
 import Class from "../models/ClassModel.js";
-import mongoose, { Mongoose } from "mongoose";
+import mongoose from "mongoose";
 import Attendance from "../models/AttendanceModel.js";
 import { Response } from "express";
 

@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { Role, User as UserType } from "../types/types.js";
+import { User as UserType } from "../types/types.js";
 
 const UserSchema = new mongoose.Schema<UserType>({
   name: {
@@ -17,10 +17,9 @@ const UserSchema = new mongoose.Schema<UserType>({
   },
   role: {
     type: String,
-    required: true
-  }
+    required: true,
+  },
 });
-
 
 const User = mongoose.model("User", UserSchema);
 

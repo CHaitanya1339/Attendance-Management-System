@@ -14,7 +14,7 @@ import {
   UserSocket,
 } from "../types/types.js";
 import WebSocket from "ws";
-import { Request, Response } from "express";
+import { Response } from "express";
 
 type ErrorResponse = z.infer<typeof errorResponseSchema>;
 type SocketResponse = z.infer<typeof socketResponseSchema>;

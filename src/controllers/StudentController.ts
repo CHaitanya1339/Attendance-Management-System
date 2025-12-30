@@ -1,12 +1,10 @@
 import { Response } from "express";
-import Class from "../models/ClassModel.js";
 import User from "../models/UserModel.js";
 import {
   generateErrorResponse,
   generateSuccessResponse,
 } from "../types/GenerateResponse.js";
 import {
-  ClassNotFoundError,
   ForbiddenRoleCheckError,
   Role,
   UserNotFoundError,

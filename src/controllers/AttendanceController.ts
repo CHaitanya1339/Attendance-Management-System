@@ -7,26 +7,16 @@ import {
   generateSuccessResponse,
 } from "../types/GenerateResponse.js";
 import {
-  errorResponseSchema,
-  getAttendanceSchema,
-  successResponseSchema,
-} from "../types/schemas.js";
-import {
   alreadyActiveSessionExists,
   ClassNotFoundError,
   ForbiddenOwnershipCheckError,
   ForbiddenRoleCheckError,
-  InvalidSchemaError,
   Role,
   sameId,
   SessionStatus,
   UserNotFoundError,
 } from "../types/types.js";
 import { Response } from "express";
-
-type AttendanceSchemaRequest = z.infer<typeof getAttendanceSchema>;
-type ErrorResponse = z.infer<typeof errorResponseSchema>;
-type SuccessResponse = z.infer<typeof successResponseSchema>;
 
 export default class AttendanceController {
   static async startAttendance(req: any, res: Response) {

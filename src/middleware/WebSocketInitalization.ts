@@ -1,7 +1,6 @@
 import { WebSocketServer } from "ws";
 import "dotenv/config";
 import {
-  ErrorDescriptionMessage,
   InvalidMessageSocketError,
   SessionStatus,
   SocketEvent,

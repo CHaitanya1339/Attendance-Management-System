@@ -1,4 +1,3 @@
-import { Request } from "express";
 import { InvalidSchemaError } from "../types/types.js";
 import z from "zod";
 import { generateErrorResponse } from "../types/GenerateResponse.js";

@@ -1,8 +1,9 @@
-import WebSocket, { WebSocketServer } from "ws";
+import { WebSocketServer } from "ws";
 import z from "zod";
 import { socketResponseSchema } from "../types/schemas.js";
 import { SocketEvent, UserSocket } from "../types/types.js";
 import SocketEventController from "../controllers/SocketEventController.js";
+
 type Response = z.infer<typeof socketResponseSchema>;
 export default function routeSocket(
   io: WebSocketServer,

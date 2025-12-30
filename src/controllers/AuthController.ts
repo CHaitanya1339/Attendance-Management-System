@@ -1,10 +1,3 @@
-import {
-  errorResponseSchema,
-  loginSchema,
-  signupSchema,
-} from "../types/schemas.js";
-import { successResponseSchema } from "../types/schemas.js";
-import z, { email, success } from "zod";
 import jwt from "jsonwebtoken";
 import {
   defaultSecret,
@@ -19,11 +12,6 @@ import {
 import bcrypt from "bcrypt";
 import { Response } from "express";
 import User from "../models/UserModel.js";
-
-type SuccessResponse = z.infer<typeof successResponseSchema>;
-type ErrorResponse = z.infer<typeof errorResponseSchema>;
-type SignupRequest = z.infer<typeof signupSchema>;
-type LoginRequest = z.infer<typeof loginSchema>;
 
 export default class AuthController {
   static async signup(req: any, res: Response) {

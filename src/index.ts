@@ -2,7 +2,6 @@ import e from "express";
 import connectDB from "./middleware/MongoDBClient.js";
 import "dotenv/config";
 import AuthRouter from "./routers/AuthRouter.js";
-import jwt from "jsonwebtoken";
 import ClassRouter from "./routers/ClassRouter.js";
 import StudentRouter from "./routers/StudentRouter.js";
 import AttendanceRouter from "./routers/AttendanceRouter.js";

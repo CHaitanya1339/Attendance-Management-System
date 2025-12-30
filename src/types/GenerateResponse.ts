@@ -1,4 +1,3 @@
-import { success } from "zod";
 import {
   errorResponseSchema,
   socketResponseSchema,
