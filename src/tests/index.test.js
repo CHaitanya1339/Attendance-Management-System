@@ -459,7 +459,7 @@ describe("POST /class/:id/add-student", () => {
       teacherToken
     );
     const classId = classRes.data.data._id;
-
+    console.log("Class ID adter creating class in test case", classId);
     const { status, data } = await request(
       "POST",
       `/class/${classId}/add-student`,
@@ -468,6 +468,8 @@ describe("POST /class/:id/add-student", () => {
       },
       teacherToken
     );
+
+    console.log("should add student to class:", { status, data });
 
     expect(status).toBe(200);
     expect(data.success).toBe(true);
@@ -499,6 +501,11 @@ describe("POST /class/:id/add-student", () => {
       teacherToken
     );
 
+    console.log("should not duplicate student if already in class:", {
+      status,
+      data,
+    });
+
     expect(status).toBe(200);
     expect(data.data.studentIds.filter((id) => id === studentId).length).toBe(
       1
@@ -527,6 +534,11 @@ describe("POST /class/:id/add-student", () => {
       teacher2Token
     );
 
+    console.log("should return 403 when teacher does not own class:", {
+      status,
+      data,
+    });
+
     expect(status).toBe(403);
     expect(data.success).toBe(false);
     expect(data.error).toBe("Forbidden, not class teacher");
@@ -554,6 +566,11 @@ describe("POST /class/:id/add-student", () => {
       studentToken
     );
 
+    console.log("should return 403 when student tries to add student:", {
+      status,
+      data,
+    });
+
     expect(status).toBe(403);
     expect(data.success).toBe(false);
     expect(data.error).toBe("Forbidden, teacher access required");
@@ -572,6 +589,8 @@ describe("POST /class/:id/add-student", () => {
       },
       teacherToken
     );
+
+    console.log("should return 404 for non-existent class:", { status, data });
 
     expect(status).toBe(404);
     expect(data.success).toBe(false);
@@ -599,6 +618,11 @@ describe("POST /class/:id/add-student", () => {
       teacherToken
     );
 
+    console.log("should return 404 for non-existent student:", {
+      status,
+      data,
+    });
+
     expect(status).toBe(404);
     expect(data.success).toBe(false);
     expect(data.error).toBe("Student not found");
@@ -622,6 +646,8 @@ describe("POST /class/:id/add-student", () => {
       teacherToken
     );
 
+    console.log("should return 400 for missing studentId:", { status, data });
+
     expect(status).toBe(400);
     expect(data.success).toBe(false);
     expect(data.error).toBe("Invalid request schema");
@@ -635,6 +661,8 @@ describe("POST /class/:id/add-student", () => {
         studentId: "someid",
       }
     );
+
+    console.log("should return 401 without token:", { status, data });
 
     expect(status).toBe(401);
     expect(data.success).toBe(false);

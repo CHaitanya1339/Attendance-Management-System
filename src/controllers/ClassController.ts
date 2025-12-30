@@ -60,19 +60,12 @@ export default class ClassController {
     }
 
     if (checkClass) {
-      const classExistsResponse: SuccessResponse =
-        generateSuccessResponse(classExists);
+      const classExistsResponse: SuccessResponse = generateSuccessResponse({
+        className: checkClass.className,
+        teacherId: checkClass.teacherId,
+        studentIds: checkClass.studentIds,
+      });
       return res.status(201).json(classExistsResponse);
-    }
-
-    const checkIfTeachAlreadyHasClass = await Class.find({
-      teacherId: req._id,
-    });
-    if (checkIfTeachAlreadyHasClass.length > 0) {
-      const teacherAlreadyHasClassError: ErrorResponse = generateErrorResponse(
-        oneClassPerTeacherError
-      );
-      return res.status(400).json(teacherAlreadyHasClassError);
     }
 
     const newClassData: ClassType = {
@@ -106,6 +99,7 @@ export default class ClassController {
     }
     let classDoc;
     try {
+      console.log("class id from params", req.params.id);
       classDoc = await Class.findById(req.params.id);
     } catch (error) {
       const classNotFoundResponse = generateErrorResponse(ClassNotFoundError);
@@ -140,7 +134,7 @@ export default class ClassController {
         }
         const successResponse: SuccessResponse =
           generateSuccessResponse(classDoc);
-        return res.status(201).json(successResponse);
+        return res.status(200).json(successResponse);
       } catch (error) {
         const studentNotFoundError =
           generateErrorResponse(StudentNotFoundError);

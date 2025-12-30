@@ -38,9 +38,9 @@ export default class AuthController {
     const userDoc = await User.findOne({ email: userData.email });
 
     if (userDoc) {
-      const studentAlreadyExistsResponse: SuccessResponse =
-        generateSuccessResponse(emailExists);
-      return res.status(400).json(studentAlreadyExistsResponse);
+      const emailAlreadyExists: SuccessResponse =
+        generateErrorResponse(emailExists);
+      return res.status(400).json(emailAlreadyExists);
     }
     userData.password = await bcrypt.hash(userData.password, 10);
     const newUser = await User.create(userData);
@@ -70,8 +70,8 @@ export default class AuthController {
 
     if (!userDoc) {
       const userNotFoundError: ErrorResponse =
-        generateErrorResponse(UserNotFoundError);
-      return res.status(404).json(userNotFoundError);
+        generateErrorResponse(emailPasswordError);
+      return res.status(400).json(userNotFoundError);
     }
 
     if (!userDoc || typeof userDoc.password !== "string") {
