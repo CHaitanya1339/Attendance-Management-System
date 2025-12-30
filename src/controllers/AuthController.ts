@@ -7,110 +7,81 @@ import { successResponseSchema } from "../types/schemas.js";
 import z, { email, success } from "zod";
 import jwt from "jsonwebtoken";
 import {
+  defaultSecret,
   emailExists,
   emailPasswordError,
-  InvalidSchemaError,
   UserNotFoundError,
 } from "../types/types.js";
-import User from "../models/UserModel.js";
 import {
   generateErrorResponse,
   generateSuccessResponse,
 } from "../types/GenerateResponse.js";
 import bcrypt from "bcrypt";
+import { Response } from "express";
+import User from "../models/UserModel.js";
 
 type SuccessResponse = z.infer<typeof successResponseSchema>;
 type ErrorResponse = z.infer<typeof errorResponseSchema>;
 type SignupRequest = z.infer<typeof signupSchema>;
+type LoginRequest = z.infer<typeof loginSchema>;
 
 export default class AuthController {
-  static async signup(req: any, res: any) {
-    const parsed = signupSchema.safeParse(req.body);
+  static async signup(req: any, res: Response) {
+    const body = req.body;
 
-    if (!parsed.success) {
-      const errorResponse: ErrorResponse =
-        generateErrorResponse(InvalidSchemaError);
-      return res.status(400).json(errorResponse);
+    const existing = await User.findOne({ email: body.email });
+    if (existing) {
+      return res.status(400).json(generateErrorResponse(emailExists));
     }
 
-    const userData: SignupRequest = parsed.data;
+    const hashed = await bcrypt.hash(body.password, 10);
+    const user: any = await User.create({ ...body, password: hashed });
 
-    const userDoc = await User.findOne({ email: userData.email });
-
-    if (userDoc) {
-      const emailAlreadyExists: SuccessResponse =
-        generateErrorResponse(emailExists);
-      return res.status(400).json(emailAlreadyExists);
-    }
-    userData.password = await bcrypt.hash(userData.password, 10);
-    const newUser = await User.create(userData);
-
-    const response: SuccessResponse = generateSuccessResponse({
-      _id: newUser._id,
-      name: newUser.name,
-      email: newUser.email,
-      role: newUser.role,
-    });
-
-    return res.status(201).json(response);
+    return res.status(201).json(
+      generateSuccessResponse({
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      })
+    );
   }
 
-  static async login(req: any, res: any) {
-    const parsed = loginSchema.safeParse(req.body);
+  static async login(req: any, res: Response) {
+    const { email, password } = req.body;
+    const user = await User.findOne({ email });
 
-    if (!parsed.success) {
-      const errorResponse: ErrorResponse =
-        generateErrorResponse(InvalidSchemaError);
-      return res.status(400).json(errorResponse);
+    if (!user || typeof user.password !== "string") {
+      return res.status(400).json(generateErrorResponse(emailPasswordError));
     }
 
-    const { email, password } = parsed.data;
-
-    const userDoc = await User.findOne({ email: email });
-
-    if (!userDoc) {
-      const userNotFoundError: ErrorResponse =
-        generateErrorResponse(emailPasswordError);
-      return res.status(400).json(userNotFoundError);
+    const match = await bcrypt.compare(password, user.password);
+    if (!match) {
+      return res.status(400).json(generateErrorResponse(emailPasswordError));
     }
 
-    if (!userDoc || typeof userDoc.password !== "string") {
-      const errorResponse: ErrorResponse =
-        generateErrorResponse(emailPasswordError);
-      return res.status(400).json(errorResponse);
-    }
-    const passwordMatch = await bcrypt.compare(password, userDoc.password);
-    if (!passwordMatch) {
-      const errorResponse: ErrorResponse =
-        generateErrorResponse(emailPasswordError);
-      return res.status(400).json(errorResponse);
-    }
     const token = jwt.sign(
-      {
-        userId: userDoc._id,
-        role: userDoc.role,
-      },
-      process.env.SECRET_KEY || "default_secret",
+      { userId: user._id, role: user.role },
+      process.env.SECRET_KEY || defaultSecret,
       { expiresIn: "7d" }
     );
-    const response: SuccessResponse = generateSuccessResponse({ token });
-    return res.status(200).json(response);
+
+    return res.status(200).json(generateSuccessResponse({ token }));
   }
 
-  static async getUserDetails(req: any, res: any) {
-    const userDoc = await User.findById(req._id);
-    if (!userDoc) {
-      const errorResponse = generateErrorResponse(UserNotFoundError);
-      return res.status(404).json(errorResponse);
-    } else {
-      const successResponse = generateSuccessResponse({
-        _id: userDoc._id,
-        name: userDoc.name,
-        email: userDoc.email,
-        role: userDoc.role,
-      });
-
-      return res.status(200).json(successResponse);
+  static async getUserDetails(req: any, res: Response) {
+    const user = await User.findById(req._id);
+    if (!user) {
+      return res.status(404).json(generateErrorResponse(UserNotFoundError));
     }
+
+    return res.status(200).json(
+      generateSuccessResponse({
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      })
+    );
   }
 }

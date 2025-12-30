@@ -1,7 +1,6 @@
 import mongoose from "mongoose";
 import { Class as ClassType } from "../types/types.js";
 
-
 const ClassSchema = new mongoose.Schema<ClassType>({
   className: {
     type: String,
@@ -17,7 +16,6 @@ const ClassSchema = new mongoose.Schema<ClassType>({
     required: true,
   },
 });
-
 
 const Class = mongoose.model("Class", ClassSchema);
 

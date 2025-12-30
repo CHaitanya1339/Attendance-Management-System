@@ -3,6 +3,7 @@ import "dotenv/config";
 import {
   ErrorDescriptionMessage,
   InvalidMessageSocketError,
+  SessionStatus,
   SocketEvent,
   Token,
   UnauthorizedSocketMessage,
@@ -10,9 +11,9 @@ import {
 } from "../types/types.js";
 import { validateSocketJWT } from "./ValidateToken.js";
 import { generateSocketResponse } from "../types/GenerateResponse.js";
-import z from "zod";
 import { socketResponseSchema } from "../types/schemas.js";
 import routeSocket from "../routers/SocketRouter.js";
+import activeSession from "../sessions/activeSession.js";
 
 export default function handleSocketEvents(io: WebSocketServer) {
   io.on("connection", (socket: UserSocket, req) => {
@@ -43,6 +44,13 @@ export default function handleSocketEvents(io: WebSocketServer) {
       } catch (error) {
         socket.send(JSON.stringify(InvalidErrorMessageResponse));
       }
+    });
+
+    socket.on("close", () => {
+      activeSession.status = SessionStatus.Pending;
+      activeSession.attendance = {};
+      activeSession.classId = "";
+      activeSession.startedAt = "";
     });
   });
 }

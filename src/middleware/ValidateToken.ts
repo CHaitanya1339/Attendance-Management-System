@@ -14,10 +14,11 @@ import {
   UserSocket,
 } from "../types/types.js";
 import WebSocket from "ws";
+import { Request, Response } from "express";
 
 type ErrorResponse = z.infer<typeof errorResponseSchema>;
 type SocketResponse = z.infer<typeof socketResponseSchema>;
-export function validateJWT(req: any, res: any, next: any) {
+export function validateJWT(req: any, res: Response, next: any) {
   try {
     const errorResponse: ErrorResponse = generateErrorResponse(AuthError);
     const token = req.headers.authorization;

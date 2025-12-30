@@ -1,6 +1,10 @@
 import mongoose from "mongoose";
 import z from "zod";
-import { Role } from "./types.js";
+
+export const Role = {
+  Teacher: "teacher",
+  Student: "student",
+} as const;
 
 export const signupSchema = z.object({
   name: z.string().min(1),

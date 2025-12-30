@@ -1,6 +1,14 @@
 import { JwtPayload } from "jsonwebtoken";
 import mongoose from "mongoose";
 import WebSocket from "ws";
+import { Schema } from "zod";
+import {
+  createClassSchema,
+  createStudentSchema,
+  getAttendanceSchema,
+  loginSchema,
+  signupSchema,
+} from "./schemas.js";
 
 export enum Role {
   Teacher = "teacher",
@@ -15,6 +23,14 @@ export enum SessionStatus {
   Pending = "Pending",
   Started = "Started",
 }
+export enum PostReqEndPoints {
+  Login = "/login",
+  Signup = "/signup",
+  CreateClass = "/",
+  AddStudent = "/:id/add-student",
+  StartAttendance = "/start",
+}
+
 export const InvalidSchemaError: string = "Invalid request schema";
 export const InvalidMessageSocketError: string = "Invalid message format";
 export const AuthError: string = "Unauthorized, token missing or invalid";
@@ -46,6 +62,7 @@ export const noActiveSessionError = "No active attendance session";
 export const notYetUpdatedMessage = "not yet updated";
 export const attendancePersistedMessage = "Attendance persisted";
 export const unknownEventMessage = "Unknown event";
+export const defaultSecret = "skdfhqgnrd1324ior8c749n0J*@Y!RTH&#!*";
 
 export interface ActiveSession {
   status: SessionStatus;
@@ -99,3 +116,5 @@ export enum SocketEvent {
   MY_ATTENDANCE = "MY_ATTENDANCE",
   DONE = "DONE",
 }
+
+export const sameId = (a: any, b: any) => a?.toString() === b?.toString();

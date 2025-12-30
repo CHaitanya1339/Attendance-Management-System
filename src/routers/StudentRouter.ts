@@ -4,6 +4,6 @@ import StudentController from "../controllers/StudentController.js";
 
 const StudentRouter = Router();
 
-StudentRouter.get("/", validateJWT, StudentController.getStudentsOfAClass);
+StudentRouter.get("/", validateJWT, StudentController.getStudents);
 
 export default StudentRouter;

@@ -11,23 +11,21 @@ export default function routeSocket(
 ) {
   const event = message.event;
 
-  console.log(message);
-
   switch (event) {
     case SocketEvent.ATTENDANCE_MARKED:
       SocketEventController.markAttendance(io, socket, message);
       break;
     case SocketEvent.EVENT_SUMMARY:
-      SocketEventController.getEventSummary(io, socket, message);
+      SocketEventController.getEventSummary(io, socket);
       break;
     case SocketEvent.MY_ATTENDANCE:
-      SocketEventController.getMyAttendance(io, socket, message);
+      SocketEventController.getMyAttendance(io, socket);
       break;
     case SocketEvent.DONE:
-      SocketEventController.submitAttendance(io, socket, message);
+      SocketEventController.submitAttendance(io, socket);
       break;
 
     default:
-      SocketEventController.defaultHandler(io, socket, message);
+      SocketEventController.defaultHandler(io, socket);
   }
 }
